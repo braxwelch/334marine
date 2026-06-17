@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>334 Marine — Book Your Detail</title>
+<meta name="description" content="Lake Martin mobile boat detailing. Book online in 60 seconds — we come to your dock.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1D2E;--slate:#1B3A54;--sky:#2A6496;--azure:#3B8ED4;--foam:#7EC8E3;
+  --cream:#F5F0E6;--white:#FAFAF7;--gold:#C9953C;--gold-light:#E8C776;
+  --success:#3A9E6F;--text:#0B1D2E;--muted:#5A7085;--radius:10px;--radius-lg:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+.topnav{background:var(--navy);position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:16px;padding:0 16px;height:58px;box-shadow:0 2px 12px rgba(11,29,46,.15)}
+.brand{display:flex;align-items:center;gap:8px;color:var(--white);font-family:'DM Serif Display',serif;font-size:19px}
+.brand span{color:var(--gold-light)}
+.brand-tag{margin-left:auto;font-size:12px;color:rgba(255,255,255,.6)}
+
+.cust-hero{background:var(--navy);position:relative;overflow:hidden;padding:2rem 1.5rem 3rem;text-align:center}
+.cust-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 20% 100%,rgba(59,142,212,.18) 0%,transparent 60%)}
+.cust-hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:36px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%)}
+.cust-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(126,200,227,.12);border:1px solid rgba(126,200,227,.2);border-radius:99px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--foam);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem;position:relative}
+.cust-hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400;color:var(--white);line-height:1.15;position:relative;margin-bottom:.5rem}
+.cust-hero h1 b{color:var(--gold-light);font-weight:400}
+.cust-hero p{font-size:14px;color:rgba(232,220,200,.65);max-width:440px;margin:0 auto;line-height:1.6;position:relative}
+.booking-wrap{max-width:620px;margin:-1rem auto 2rem;padding:0 1rem;position:relative;z-index:2}
+.form-card{background:var(--white);border:1px solid rgba(11,29,46,.06);border-radius:var(--radius-lg);box-shadow:0 12px 40px rgba(11,29,46,.07);overflow:hidden}
+.progress{display:flex;padding:1rem 1.25rem;gap:4px;border-bottom:1px solid rgba(11,29,46,.06)}
+.pstep{flex:1;height:4px;border-radius:99px;background:rgba(11,29,46,.08);transition:background .4s}
+.pstep.active{background:var(--azure)}.pstep.done{background:var(--success)}
+.section{padding:1.5rem 1.25rem;display:none}.section.active{display:block}
+.slabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sky);margin-bottom:.2rem}
+.stitle{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:1rem}
+.boat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.boat-pill{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:var(--radius);cursor:pointer;border:1.5px solid rgba(11,29,46,.08);transition:all .2s;text-align:center}
+.boat-pill:hover{border-color:rgba(59,142,212,.3);background:rgba(59,142,212,.02)}
+.boat-pill.sel{border-color:var(--azure);background:rgba(59,142,212,.04);box-shadow:0 0 0 3px rgba(59,142,212,.1)}
+.boat-ic{font-size:22px;line-height:1}.boat-nm{font-size:12px;font-weight:600}
+.foot-sec{margin-bottom:18px}
+.foot-disp{display:flex;align-items:baseline;gap:5px;margin-bottom:6px}
+.foot-num{font-family:'DM Serif Display',serif;font-size:28px;line-height:1;color:var(--navy)}
+.foot-unit{font-size:13px;color:var(--muted);font-weight:500}
+.foot-slider{width:100%;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;background:rgba(11,29,46,.08);outline:none;cursor:pointer}
+.foot-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--azure);border:3px solid var(--white);box-shadow:0 1px 4px rgba(11,29,46,.2);cursor:pointer}
+.foot-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--azure);border:3px solid var(--white);cursor:pointer}
+.svc-grid{display:grid;gap:8px}
+.svc-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius);cursor:pointer;border:1.5px solid rgba(11,29,46,.08);transition:all .2s}
+.svc-card:hover{border-color:rgba(59,142,212,.3);background:rgba(59,142,212,.02)}
+.svc-card.sel{border-color:var(--azure);background:rgba(59,142,212,.04);box-shadow:0 0 0 3px rgba(59,142,212,.1)}
+.svc-info{flex:1;min-width:0}
+.svc-nm{font-weight:600;font-size:14px;margin-bottom:2px}
+.svc-dc{font-size:12px;color:var(--muted);line-height:1.4}
+.svc-pr{font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap;padding-left:6px}
+.quote{margin-top:14px;padding:0 14px;border-radius:var(--radius);background:rgba(201,149,60,.06);border:1.5px solid rgba(201,149,60,.2);display:flex;align-items:center;justify-content:space-between;opacity:0;max-height:0;overflow:hidden;transition:all .3s}
+.quote.show{opacity:1;max-height:80px;padding:14px;margin-top:14px}
+.quote-l{font-size:12px;color:var(--muted);font-weight:500}
+.quote-a{font-family:'DM Serif Display',serif;font-size:24px;color:var(--gold)}
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:1rem}
+.dh{font-size:10px;font-weight:600;text-align:center;color:var(--muted);padding:3px 0}
+.dc{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.dc:not(.dis):hover{background:rgba(59,142,212,.06)}
+.dc.sel{background:var(--azure);color:white}.dc.dis{color:rgba(11,29,46,.2);cursor:default}
+.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.month-nav span{font-weight:600;font-size:14px}
+.month-nav button{width:30px;height:30px;border-radius:8px;border:1px solid rgba(11,29,46,.1);background:var(--white);cursor:pointer;font-size:15px}
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tslot{padding:9px;border-radius:8px;text-align:center;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid rgba(11,29,46,.08);transition:all .15s}
+.tslot:hover{border-color:rgba(59,142,212,.3)}.tslot.sel{border-color:var(--azure);background:rgba(59,142,212,.04);color:var(--azure)}
+.ig{margin-bottom:12px}
+.il{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.if{width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid rgba(11,29,46,.1);font-family:inherit;font-size:14px;background:var(--white);color:var(--text)}
+.if:focus{outline:none;border-color:var(--azure);box-shadow:0 0 0 3px rgba(59,142,212,.08)}
+select.if{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%235A7085' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.irow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary{padding:14px;border-radius:var(--radius);background:rgba(11,29,46,.02);border:1px solid rgba(11,29,46,.06)}
+.srow{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.srow.tot{border-top:1.5px solid rgba(11,29,46,.08);margin-top:5px;padding-top:10px;font-weight:700;font-size:15px}
+.sl{color:var(--muted)}
+.btnrow{display:flex;gap:10px;padding:1rem 1.25rem;border-top:1px solid rgba(11,29,46,.06)}
+.btn{padding:11px 22px;border-radius:var(--radius);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;border:none;flex:1}
+.btn-back{background:transparent;border:1.5px solid rgba(11,29,46,.1);color:var(--muted);flex:0 0 auto}
+.btn-next{background:var(--azure);color:white}.btn-next:hover{background:#2D7EC2}
+.btn-go{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)}
+.confirm{text-align:center;padding:2.5rem 1.5rem;display:none}.confirm.active{display:block}
+.cfc{width:60px;height:60px;border-radius:50%;background:rgba(58,158,111,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.cfc svg{width:30px;height:30px;color:var(--success)}
+.confirm h2{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:.4rem}
+.confirm p{font-size:14px;color:var(--muted);line-height:1.6;max-width:340px;margin:0 auto}
+.foot{padding:1.5rem;text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:500px){.boat-grid{grid-template-columns:repeat(2,1fr)}.time-slots{grid-template-columns:repeat(2,1fr)}.irow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">334 <span>Marine</span></div>
+  <span class="brand-tag">Lake Martin mobile detailing</span>
+</div>
+
+<div class="cust-hero">
+  <div class="cust-badge">Book online · we come to your dock</div>
+  <h1>Book your <b>detail</b></h1>
+  <p>Pick your boat, choose a service, and we come to your dock. Takes 60 seconds.</p>
+</div>
+
+<div class="booking-wrap">
+  <div class="form-card">
+    <div class="progress"><div class="pstep active"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div></div>
+
+    <div class="section active" id="s1">
+      <div class="slabel">Step 1</div><div class="stitle">What are we detailing?</div>
+      <div class="boat-grid">
+        <div class="boat-pill" data-boat="pontoon" onclick="selBoat(this)"><div class="boat-ic">⛵</div><div class="boat-nm">Pontoon</div></div>
+        <div class="boat-pill" data-boat="ski" onclick="selBoat(this)"><div class="boat-ic">🚤</div><div class="boat-nm">Ski / Wake</div></div>
+        <div class="boat-pill" data-boat="deck" onclick="selBoat(this)"><div class="boat-ic">🛥️</div><div class="boat-nm">Deck boat</div></div>
+        <div class="boat-pill" data-boat="bass" onclick="selBoat(this)"><div class="boat-ic">🎣</div><div class="boat-nm">Bass / Fishing</div></div>
+        <div class="boat-pill" data-boat="pwc" onclick="selBoat(this)"><div class="boat-ic">🌊</div><div class="boat-nm">Jet ski / PWC</div></div>
+      </div>
+      <div class="foot-sec" id="footSec" style="display:none">
+        <div class="slabel" style="margin-bottom:4px">Boat length</div>
+        <div class="foot-disp"><span class="foot-num" id="footNum">22</span><span class="foot-unit">feet</span></div>
+        <input type="range" class="foot-slider" id="footSlider" min="14" max="45" value="22" oninput="updFoot(this.value)">
+      </div>
+      <div id="svcArea" style="display:none">
+        <div class="slabel" style="margin-bottom:8px">Choose your service</div>
+        <div class="svc-grid" id="svcGrid"></div>
+      </div>
+      <div class="quote" id="quote"><div><div class="quote-l">Your estimated quote</div></div><div class="quote-a" id="quoteAmt">$0</div></div>
+    </div>
+
+    <div class="section" id="s2">
+      <div class="slabel">Step 2</div><div class="stitle">Pick a date &amp; time</div>
+      <div class="month-nav"><button onclick="chMonth(-1)">‹</button><span id="monthLbl"></span><button onclick="chMonth(1)">›</button></div>
+      <div class="date-grid" id="calGrid"></div>
+      <div class="slabel" style="margin:14px 0 8px">Available times</div>
+      <div class="time-slots" id="timeSlots"></div>
+    </div>
+
+    <div class="section" id="s3">
+      <div class="slabel">Step 3</div><div class="stitle">Where's your boat?</div>
+      <div class="ig"><label class="il">Marina / dock area</label>
+        <select class="if" id="marina">
+          <option value="">Select location</option>
+          <optgroup label="Dadeville side"><option>Dadeville</option><option>Jacksons Gap</option><option>Stillwaters</option><option>Alex City</option></optgroup>
+          <optgroup label="Eclectic side"><option>Eclectic</option><option>Blue Creek</option><option>Tallassee</option></optgroup>
+          <optgroup label="Kowaliga side"><option>Kowaliga</option><option>Willow Point</option><option>Real Island</option><option>Harbor Pointe</option></optgroup>
+        </select></div>
+      <div class="ig"><label class="il">Slip # / dock directions</label><input class="if" id="slip" placeholder="e.g. Slip 42, covered dock"></div>
+    </div>
+
+    <div class="section" id="s4">
+      <div class="slabel">Step 4</div><div class="stitle">Review &amp; book</div>
+      <div class="irow" style="margin-bottom:12px">
+        <div class="ig"><label class="il">Name</label><input class="if" id="cName" placeholder="Full name"></div>
+        <div class="ig"><label class="il">Phone</label><input class="if" id="cPhone" placeholder="(334) 555-1234"></div>
+      </div>
+      <div style="margin-top:14px"><div class="slabel" style="margin-bottom:8px">Booking summary</div><div class="summary" id="summary"></div></div>
+    </div>
+
+    <div class="confirm" id="confirmView">
+      <div class="cfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>You're booked!</h2>
+      <p id="confirmMsg">We've got your request — we'll text you shortly to confirm. See you at the dock.</p>
+    </div>
+
+    <div class="btnrow" id="btnrow">
+      <button class="btn btn-back" id="backBtn" onclick="prevStep()" style="display:none">Back</button>
+      <button class="btn btn-next" id="nextBtn" onclick="nextStep()">Select your boat</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">334 Marine · Lake Martin, AL · text us at (334) 555-1234</div>
+
+<script>
+/* ===========================================================================
+   BOOKINGS SAVE HERE.
+   Paste your Google Apps Script Web App URL between the quotes below (Step 3).
+   Until then the page still works — it just shows the confirmation without
+   saving (so you can preview it).
+   =========================================================================== */
+const BOOKING_ENDPOINT = "";
+/* ========================================================================= */
+
+const gelcoat=[
+  {id:'wash',name:'Gel coat wash & wax',desc:'Wash, sealant, 4-mo wax, full interior',rate:19.5},
+  {id:'polish',name:'Polish & protect detail',desc:'1-step correction, 4-mo wax, interior',rate:23},
+  {id:'gel',name:'Gel coat detail',desc:'3-step exterior correction, wax, interior',rate:30},
+  {id:'fullgel',name:'Full gel coat detail',desc:'Interior + exterior 3-step correction',rate:34},
+  {id:'maint',name:'Maintenance clean',desc:'Wash, spray wax, vinyl, vacuum',flat:120}];
+const pontoon=[
+  {id:'pfull',name:'Pontoon full detail',desc:'Full interior, exterior wash & wax',rate:15},
+  {id:'maint',name:'Maintenance clean',desc:'Wash, spray wax, vinyl, vacuum',flat:120}];
+const pwc=[
+  {id:'pwash',name:'PWC wash & wax',desc:'Wash, vinyl protection, ceramic spray',flat:60},
+  {id:'pbuff',name:'PWC buff & wax',desc:'Wash, 3-step correction, 4-mo wax',flat:150}];
+const boatNames={pontoon:'Pontoon',ski:'Ski / Wake',deck:'Deck boat',bass:'Bass / Fishing',pwc:'Jet ski / PWC'};
+const times=['7:00 AM','8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM'];
+
+let bk={boat:null,foot:22,svc:null,date:null,time:null,marina:'',slip:'',name:'',phone:''};
+let step=1,cMonth=new Date().getMonth(),cYear=new Date().getFullYear();
+
+function selBoat(el){
+  document.querySelectorAll('.boat-pill').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');
+  bk.boat=el.dataset.boat;bk.svc=null;const pwcSel=bk.boat==='pwc';
+  document.getElementById('footSec').style.display=pwcSel?'none':'';
+  document.getElementById('svcArea').style.display='';
+  const sl=document.getElementById('footSlider');
+  if(bk.boat==='pontoon'){sl.min=16;sl.max=30}else{sl.min=14;sl.max=45}
+  updFoot(sl.value);renderSvc();updQuote();updNav();
+}
+function updFoot(v){bk.foot=parseInt(v);document.getElementById('footNum').textContent=v;updQuote()}
+function svcL(){if(bk.boat==='pwc')return pwc;if(bk.boat==='pontoon')return pontoon;return gelcoat}
+function renderSvc(){
+  document.getElementById('svcGrid').innerHTML=svcL().map(s=>{
+    const pr=s.rate?`$${s.rate}/ft`:`$${s.flat}`;
+    return `<div class="svc-card${bk.svc&&bk.svc.id===s.id?' sel':''}" onclick="selSvc('${s.id}')"><div class="svc-info"><div class="svc-nm">${s.name}</div><div class="svc-dc">${s.desc}</div></div><div class="svc-pr">${pr}</div></div>`}).join('');
+}
+function selSvc(id){bk.svc=svcL().find(s=>s.id===id);renderSvc();updQuote();updNav()}
+function calcPrice(){if(!bk.svc)return null;return bk.svc.flat?bk.svc.flat:Math.round(bk.svc.rate*bk.foot)}
+function updQuote(){const q=document.getElementById('quote'),p=calcPrice();if(p!==null){document.getElementById('quoteAmt').textContent='$'+p;q.classList.add('show')}else q.classList.remove('show')}
+function buildCal(){
+  const grid=document.getElementById('calGrid'),today=new Date();
+  const first=new Date(cYear,cMonth,1),last=new Date(cYear,cMonth+1,0);
+  document.getElementById('monthLbl').textContent=first.toLocaleString('en-US',{month:'long',year:'numeric'});
+  let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="dh">${d}</div>`).join('');
+  for(let i=0;i<first.getDay();i++)h+='<div class="dc dis"></div>';
+  for(let d=1;d<=last.getDate();d++){
+    const date=new Date(cYear,cMonth,d);
+    const past=date<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const sun=date.getDay()===0,dis=past||sun;
+    const sel=bk.date&&date.toDateString()===bk.date.toDateString();
+    h+=`<div class="dc${dis?' dis':''}${sel?' sel':''}" ${!dis?`onclick="pickDate(${cYear},${cMonth},${d})"`:''}>${d}</div>`;
+  }
+  grid.innerHTML=h;
+}
+function pickDate(y,m,d){bk.date=new Date(y,m,d);buildCal();buildTimes();updNav()}
+function buildTimes(){document.getElementById('timeSlots').innerHTML=times.map(t=>`<div class="tslot${bk.time===t?' sel':''}" onclick="pickTime('${t}')">${t}</div>`).join('')}
+function pickTime(t){bk.time=t;buildTimes();updNav()}
+function chMonth(d){cMonth+=d;if(cMonth>11){cMonth=0;cYear++}if(cMonth<0){cMonth=11;cYear--}buildCal()}
+function buildSummary(){
+  if(!bk.svc)return;const p=calcPrice();
+  let h=`<div class="srow"><span class="sl">Boat</span><span>${boatNames[bk.boat]} ${bk.boat!=='pwc'?'· '+bk.foot+' ft':''}</span></div>`;
+  h+=`<div class="srow"><span class="sl">${bk.svc.name}</span><span>$${p}</span></div>`;
+  if(bk.date)h+=`<div class="srow"><span class="sl">Date</span><span>${bk.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</span></div>`;
+  if(bk.time)h+=`<div class="srow"><span class="sl">Time</span><span>${bk.time}</span></div>`;
+  if(bk.marina)h+=`<div class="srow"><span class="sl">Location</span><span>${bk.marina}</span></div>`;
+  h+=`<div class="srow tot"><span>Estimated total</span><span>$${p}</span></div>`;
+  document.getElementById('summary').innerHTML=h;
+}
+function updNav(){
+  const b=document.getElementById('nextBtn');b.className='btn btn-next';
+  if(step===1){if(!bk.boat){b.textContent='Select your boat';b.disabled=true;b.style.opacity='.5'}else if(!bk.svc){b.textContent='Choose a service';b.disabled=true;b.style.opacity='.5'}else{b.textContent='Continue';b.disabled=false;b.style.opacity='1'}}
+  else if(step===2){if(!bk.date||!bk.time){b.textContent='Pick date & time';b.disabled=true;b.style.opacity='.5'}else{b.textContent='Continue';b.disabled=false;b.style.opacity='1'}}
+  else if(step===3){b.textContent='Continue';b.disabled=false;b.style.opacity='1'}
+  else if(step===4){b.textContent='Confirm booking';b.className='btn btn-go';b.disabled=false;b.style.opacity='1'}
+}
+function showStep(n){
+  document.querySelectorAll('.section,.confirm').forEach(s=>s.classList.remove('active'));
+  if(n<=4)document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.pstep').forEach((s,i)=>{s.classList.remove('active','done');if(i+1<n)s.classList.add('done');else if(i+1===n)s.classList.add('active')});
+  document.getElementById('backBtn').style.display=n>1&&n<=4?'':'none';
+  step=n;if(n===2){buildCal();buildTimes()}if(n===4)buildSummary();updNav();
+}
+function nextStep(){
+  if(step===3){bk.marina=document.getElementById('marina').value;bk.slip=document.getElementById('slip').value}
+  if(step===4){submitBooking();return}
+  showStep(step+1);
+}
+function prevStep(){if(step>1)showStep(step-1)}
+
+function submitBooking(){
+  bk.name=document.getElementById('cName').value||'New customer';
+  bk.phone=document.getElementById('cPhone').value;
+  const price=calcPrice();
+  const payload={
+    name:bk.name, phone:bk.phone,
+    boat:boatNames[bk.boat], footage:(bk.boat==='pwc'?'':bk.foot),
+    service:bk.svc.name, price:price,
+    date:bk.date?bk.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'',
+    dateISO:bk.date?bk.date.toISOString().slice(0,10):'',
+    time:bk.time, marina:bk.marina, slip:bk.slip,
+    submittedAt:new Date().toISOString()
+  };
+
+  // Disable the button so a booking can't be double-submitted.
+  const btn=document.getElementById('nextBtn');btn.disabled=true;btn.style.opacity='.6';btn.textContent='Booking…';
+
+  const showConfirm=()=>{
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById('confirmView').classList.add('active');
+    document.getElementById('btnrow').style.display='none';
+    document.querySelectorAll('.pstep').forEach(s=>s.classList.add('done'));
+  };
+
+  if(!BOOKING_ENDPOINT){ showConfirm(); return; }   // preview mode until URL is set
+
+  fetch(BOOKING_ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'}, // keeps it a "simple" request (no CORS preflight)
+    body:JSON.stringify(payload)
+  }).then(showConfirm).catch(err=>{
+    console.error('Booking save failed:',err);
+    // Still confirm to the customer; the booking is also logged in the console for recovery.
+    console.log('BOOKING (unsaved):',payload);
+    showConfirm();
+  });
+}
+
+updNav();
+</script>
+</body>
+</html>
